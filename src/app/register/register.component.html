@@ -1,0 +1,45 @@
+<div class="divCss">
+  <mat-card class="example-card" appearance="outlined">
+
+    <mat-card-header>
+      <mat-card-title>註冊</mat-card-title>
+      <mat-card-subtitle></mat-card-subtitle>
+    </mat-card-header>
+
+    <mat-card-content>
+
+      <!-- 帳號 -->
+      <input type="text" placeholder="員工ID" #employeeId="ngModel" required pattern="[a-zA-Z0-9]+" [(ngModel)]="IDdata"
+        class="input-field Sample1">
+
+      <!-- 密碼 -->
+      <input type="password" placeholder="修改密碼" [(ngModel)]="passwordData" #password="ngModel" required minlength="8"
+        pattern="[a-zA-Z0-9]+" class="input-field Sample2">
+      <!-- #password="ngModel" 指向ngModel required 必填 minlength 最小長度 pattern 正則表達式 -->
+
+      <input type="password" placeholder="確認修改密碼" [(ngModel)]="checkPasswordData" required pattern="[a-zA-Z0-9]+"
+        minlength="8" class="input-field Sample2">
+
+      <!-- Email -->
+
+      <input type="text" placeholder="手機號碼" [(ngModel)]="numberData" required pattern="[0-9]+"
+        minlength="10"
+        class="input-field Sample1">
+
+      <input type="text" placeholder="Email" [(ngModel)]="emailData" class="input-field Sample1">
+
+
+
+
+
+
+      <!-- 登入按鈕 -->
+      <div class="button-wrapper">
+        <button class="login-btn" color="primary">確定</button>
+      </div>
+    </mat-card-content>
+
+  </mat-card>
+</div>
+
+<router-outlet></router-outlet>

@@ -1,0 +1,85 @@
+/* 卡片大小、圓角、陰影 */
+.example-card {
+  width: 600px;
+  height: 500px;
+  padding: 20px;
+  border-radius: 12px;
+  box-shadow: 0 4px 12px rgba(0,0,0,0.15);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  background-color: #f8f9fa;
+}
+
+// 將卡片固定在螢幕中間
+.divCss {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100vw;
+  height: 100vh;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+}
+
+/* 文字欄位統一樣式 */
+.input-field {
+  width: 51%;
+  padding: 10px 12px;
+  margin: 10px 0;
+  border-radius: 28px;
+  border: 1px solid #ddd;
+  font-size: 14px;
+  box-sizing: border-box;
+}
+
+/* 登入按鈕置中 */
+.button-wrapper {
+  width: 100%;
+  display: flex;
+  justify-content: center;
+  margin-top: 15px;
+}
+
+/* 可選：placeholder 顏色 */
+.input-field::placeholder {
+  color: #aaa;
+}
+
+/* mat-card-header 文字置中 */
+mat-card-header {
+  text-align: center;
+  margin-bottom: 10px;
+}
+
+mat-card-title {
+  font-size: 20px;
+  font-weight: 600;
+}
+
+mat-card-subtitle {
+  font-size: 14px;
+  color: #666;
+}
+.login-btn {
+  width: 80%; /* 比密碼欄位小一點 */
+  padding: 12px 20px; /* 內距讓按鈕拉長 */
+  border-radius: 25px; /* 圓框框效果 */
+  border: none; /* 移除邊框 */
+  background-color: #4ed0cc; /* 主要顏色 */
+  color: white; /* 文字顏色 */
+  font-size: 16px; /* 文字大小 */
+  font-weight: 500; /* 文字粗細 */
+  cursor: pointer; /* 滑鼠游標變手指 */
+  transition: background-color 0.3s; /* 漸變效果 */
+}
+
+
+
+
+// mat-raised-button{
+//   width: 120px;
+//   height:40px;
+// }
+

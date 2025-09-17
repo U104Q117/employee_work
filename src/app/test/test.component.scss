@@ -1,0 +1,413 @@
+
+// ===== 基礎樣式 =====
+h1 {
+  margin: 0 0 30px 0;
+  color: #374151;
+  font-size: 28px;
+  font-weight: 700;
+  text-align: center;
+  letter-spacing: 0.5px;
+  padding-bottom: 15px;
+  border-bottom: 2px solid #e2e8f0;
+}
+
+h3 {
+  margin: 0 0 8px 0;
+  color: #374151;
+  font-size: 16px;
+  font-weight: 600;
+}
+
+h4 {
+  margin: 0 0 5px 0;
+  color: #6b7280;
+  font-size: 14px;
+  font-weight: 500;
+}
+
+// ===== 主容器樣式 =====
+.form-container {
+  max-width: 1200px;
+  margin: 0 auto;
+  background: white;
+  padding: 30px;
+  border-radius: 16px;
+  box-shadow: 0 4px 20px rgba(0, 0, 0, 0.1);
+}
+
+// ===== 表單行布局 =====
+.row-1 {
+  display: flex;
+  gap: 20px;
+  margin-bottom: 25px;
+
+  .input-group:nth-child(1) { flex: 0 0 30%; }
+  .input-group:nth-child(2) { flex: 0 0 40%; }
+  .input-group:nth-child(3) { flex: 0 0 30%; }
+}
+
+.row-2 {
+  display: flex;
+  gap: 20px;
+  margin-bottom: 25px;
+  justify-content: center;
+
+  .input-group:nth-child(1) { flex: 0 0 45%; }
+  .input-group:nth-child(2) { flex: 0 0 45%; }
+}
+
+.input-group {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+}
+
+// ===== 輸入框和選擇框樣式 =====
+.custom-select-wrapper {
+  position: relative;
+  margin-bottom: 20px;
+}
+
+.custom-select,
+.form-control {
+  width: 100%;
+  padding: 12px 16px;
+  border: 2px solid #e2e8f0;
+  border-radius: 12px;
+  background: white;
+  font-size: 16px;
+  color: #374151;
+  transition: all 0.3s ease;
+
+  &:hover {
+    border-color: #6366f1;
+    box-shadow: 0 4px 12px rgba(99, 102, 241, 0.15);
+  }
+
+  &:focus {
+    outline: none;
+    border-color: #6366f1;
+    box-shadow: 0 0 0 3px rgba(99, 102, 241, 0.1);
+  }
+}
+
+.custom-select {
+  appearance: none;
+  background-position: right 12px center;
+  background-repeat: no-repeat;
+  background-size: 16px;
+  padding-right: 40px;
+  cursor: pointer;
+}
+
+// ===== 按鈕樣式 =====
+.btn {
+  padding: 12px 24px;
+  font-size: 16px;
+  font-weight: 600;
+  border: none;
+  border-radius: 8px;
+  cursor: pointer;
+  transition: all 0.3s ease;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+
+  &.btn-primary {
+    background-color: #3b82f6;
+    color: white;
+
+    &:hover {
+      background-color: #2563eb;
+      transform: translateY(-2px);
+      box-shadow: 0 4px 12px rgba(59, 130, 246, 0.3);
+    }
+  }
+
+  &.btn-success {
+    background-color: #10b981;
+    color: white;
+
+    &:hover {
+      background-color: #059669;
+      transform: translateY(-2px);
+      box-shadow: 0 4px 12px rgba(16, 185, 129, 0.3);
+    }
+  }
+
+  &.btn-warning {
+    background-color: #f59e0b;
+    color: white;
+
+    &:hover:not(:disabled) {
+      background-color: #d97706;
+      transform: translateY(-2px);
+      box-shadow: 0 4px 12px rgba(245, 158, 11, 0.3);
+    }
+
+    &:disabled {
+      background-color: #d1d5db;
+      cursor: not-allowed;
+      transform: none;
+      box-shadow: none;
+    }
+  }
+
+  &.btn-danger {
+    background-color: #ef4444;
+    color: white;
+    padding: 8px 12px;
+    font-size: 14px;
+
+    &:hover {
+      background-color: #dc2626;
+      transform: scale(1.1);
+      box-shadow: 0 4px 12px rgba(239, 68, 68, 0.3);
+    }
+  }
+
+  &.btn-secondary {
+    background-color: #6b7280;
+    color: white;
+
+    &:hover {
+      background-color: #4b5563;
+      transform: translateY(-2px);
+      box-shadow: 0 4px 12px rgba(107, 114, 128, 0.3);
+    }
+  }
+}
+
+// ===== 按鈕組樣式 =====
+.button-group {
+  display: flex;
+  justify-content: center;
+  margin: 30px 0;
+}
+
+.form-actions {
+  display: flex;
+  justify-content: center;
+  gap: 15px;
+  margin-top: 30px;
+  padding-top: 20px;
+  border-top: 1px solid #e5e7eb;
+}
+
+// ===== 動態輸入框容器樣式 =====
+.dynamic-inputs-container {
+  margin-top: 30px;
+  padding: 20px;
+  background: #f9fafb;
+  border-radius: 12px;
+  border: 2px solid #e5e7eb;
+}
+
+.dynamic-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 20px;
+  padding-bottom: 15px;
+  border-bottom: 2px solid #e5e7eb;
+
+  h3 {
+    color: #374151;
+    font-size: 20px;
+    margin: 0;
+  }
+
+  .header-buttons {
+    display: flex;
+    gap: 10px;
+  }
+}
+
+// ===== 動態輸入框行樣式 =====
+.dynamic-inputs-list {
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+}
+
+.input-row {
+  display: flex;
+  align-items: center;
+  gap: 20px;
+  padding: 20px;
+  background: white;
+  border-radius: 12px;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.05);
+  border: 2px solid transparent;
+  transition: all 0.3s ease;
+
+  &:hover {
+    border-color: #e5e7eb;
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+    transform: translateY(-2px);
+  }
+
+  .row-number {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 40px;
+    height: 40px;
+    background: #3b82f6;
+    color: white;
+    border-radius: 50%;
+    font-weight: 600;
+    font-size: 16px;
+    flex-shrink: 0;
+  }
+}
+
+// ===== 輸入框容器樣式 =====
+.input-box-2 {
+  flex: 1;
+  padding: 20px;
+  border: 2px solid #e2e8f0;
+  border-radius: 12px;
+  background: #fafbfc;
+  transition: all 0.3s ease;
+
+  &:hover {
+    border-color: #10b981;
+    box-shadow: 0 4px 8px rgba(16, 185, 129, 0.15);
+  }
+
+  &:focus-within {
+    border-color: #10b981;
+    box-shadow: 0 0 0 3px rgba(16, 185, 129, 0.1);
+  }
+
+  .time-group {
+    margin-bottom: 15px;
+
+    &:last-child {
+      margin-bottom: 0;
+    }
+  }
+
+  .time-input {
+    width: 100%;
+    padding: 10px 12px;
+    border: 1px solid #d1d5db;
+    border-radius: 8px;
+    font-size: 14px;
+    background: white;
+    transition: all 0.2s ease;
+
+    &:focus {
+      border-color: #10b981;
+      box-shadow: 0 0 0 2px rgba(16, 185, 129, 0.2);
+      outline: none;
+    }
+  }
+}
+
+// ===== 刪除按鈕容器 =====
+.delete-button-container {
+  display: flex;
+  align-items: center;
+  flex-shrink: 0;
+
+  .delete-btn {
+    width: 40px;
+    height: 40px;
+    border-radius: 50%;
+    padding: 0;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+  }
+}
+
+// ===== 空狀態訊息 =====
+.no-inputs-message {
+  text-align: center;
+  padding: 40px 20px;
+  color: #6b7280;
+  font-style: italic;
+
+  p {
+    margin: 0;
+    font-size: 16px;
+  }
+}
+
+// ===== 調試資訊樣式 =====
+.debug-info {
+  margin-top: 30px;
+  padding: 20px;
+  background: #f3f4f6;
+  border-radius: 8px;
+  border: 1px solid #d1d5db;
+
+  h4 {
+    color: #374151;
+    margin-bottom: 10px;
+  }
+
+  p {
+    margin: 5px 0;
+    color: #4b5563;
+  }
+
+  pre {
+    background: #1f2937;
+    color: #f9fafb;
+    padding: 12px;
+    border-radius: 6px;
+    font-size: 12px;
+    overflow-x: auto;
+    white-space: pre-wrap;
+  }
+}
+
+// ===== 響應式設計 =====
+@media (max-width: 768px) {
+  .form-container {
+    padding: 20px;
+  }
+
+  .row-1,
+  .row-2 {
+    flex-direction: column;
+
+    .input-group {
+      flex: 1 1 100%;
+    }
+  }
+
+  .input-row {
+    flex-direction: column;
+    align-items: stretch;
+
+    .row-number {
+      align-self: center;
+      margin-bottom: 15px;
+    }
+
+    .delete-button-container {
+      align-self: center;
+      margin-top: 15px;
+    }
+  }
+
+  .dynamic-header {
+    flex-direction: column;
+    gap: 15px;
+    text-align: center;
+
+    .header-buttons {
+      justify-content: center;
+    }
+  }
+
+  .form-actions {
+    flex-direction: column;
+    gap: 10px;
+  }
+}

@@ -1,0 +1,172 @@
+
+<!-- 主容器 -->
+<div class="form-container">
+  <h1>員工請假系統</h1>
+
+  <!-- 第一行：假別、請假事由、請假時數 -->
+  <div class="row-1">
+    <div class="input-group">
+      <h3>假別</h3>
+      <div class="custom-select-wrapper">
+        <select [(ngModel)]="selected" class="custom-select">
+          <option value="">請選擇假別</option>
+          <option value="事假">事假</option>
+          <option value="婚假">婚假</option>
+          <option value="病假">病假</option>
+          <option value="產假">產假</option>
+          <option value="生理假">生理假</option>
+          <option value="公假">公假</option>
+          <option value="特休">特休</option>
+          <option value="其他">其他</option>
+        </select>
+      </div>
+    </div>
+
+    <div class="input-group">
+      <h3>請假事由</h3>
+      <input
+        type="text"
+        [(ngModel)]="leaveForm.reason"
+        name="reason"
+        class="form-control"
+        placeholder="請輸入請假事由"
+        required
+      />
+    </div>
+
+    <div class="input-group">
+      <h3>請假時數</h3>
+      <input
+        type="number"
+        [(ngModel)]="leaveForm.hours"
+        name="hours"
+        class="form-control"
+        placeholder="例：8"
+        min="0.5"
+        step="0.5"
+        required
+      />
+    </div>
+  </div>
+
+  <!-- 第二行：開始時間、結束時間 -->
+  <div class="row-2">
+    <div class="input-group">
+      <h3>開始時間</h3>
+      <input
+        type="datetime-local"
+        [(ngModel)]="leaveForm.startTime"
+        name="startTime"
+        class="form-control"
+        required
+      />
+    </div>
+
+    <div class="input-group">
+      <h3>結束時間</h3>
+      <input
+        type="datetime-local"
+        [(ngModel)]="leaveForm.endTime"
+        name="endTime"
+        class="form-control"
+        required
+      />
+    </div>
+  </div>
+
+  <!-- 動態輸入框控制按鈕 -->
+  <div class="button-group">
+    <button class="btn btn-primary" (click)="toggleInputs()">
+      {{ showInputs ? '隱藏額外時間段' : '顯示額外時間段' }}
+    </button>
+  </div>
+
+  <!-- 動態輸入框區域 -->
+  @if (showInputs) {
+    <div class="dynamic-inputs-container">
+      <div class="dynamic-header">
+        <h3>額外請假時間段</h3>
+        <div class="header-buttons">
+          <button class="btn btn-success" (click)="addNewInputRow()">
+            ➕ 新增時間段
+          </button>
+          <button class="btn btn-warning" (click)="clearAllInputs()"
+                  [disabled]="dynamicInputs.length === 0">
+            🗑️ 清除全部
+          </button>
+        </div>
+      </div>
+
+      <!-- 動態輸入框列表 -->
+      <div class="dynamic-inputs-list">
+        @for (inputRow of dynamicInputs; track inputRow.id) {
+          <div class="input-row">
+            <div class="row-number">{{ $index + 1 }}</div>
+
+            <!-- 左邊：日期輸入框 -->
+            <div class="input-box-2">
+              <h4>請假日期</h4>
+              <input
+                type="date"
+                [(ngModel)]="inputRow.date"
+                class="time-input form-control"
+                placeholder="選擇日期"
+              >
+            </div>
+
+            <!-- 右邊：時間範圍輸入框 -->
+            <div class="input-box-2">
+              <div class="time-group">
+                <h4>開始時間</h4>
+                <input
+                  type="time"
+                  [(ngModel)]="inputRow.startTime"
+                  class="time-input form-control"
+                >
+              </div>
+              <div class="time-group">
+                <h4>結束時間</h4>
+                <input
+                  type="time"
+                  [(ngModel)]="inputRow.endTime"
+                  class="time-input form-control"
+                >
+              </div>
+            </div>
+
+            <!-- 刪除按鈕 -->
+            <div class="delete-button-container">
+              <button
+                class="btn btn-danger delete-btn"
+                (click)="removeInputRow(inputRow.id)"
+                title="刪除這個時間段"
+              >
+                ❌
+              </button>
+            </div>
+          </div>
+        }
+
+        <!-- 當沒有動態輸入框時顯示提示 -->
+        @if (dynamicInputs.length === 0) {
+          <div class="no-inputs-message">
+            <p>目前沒有額外的時間段，點擊「新增時間段」來新增。</p>
+          </div>
+        }
+      </div>
+    </div>
+  }
+
+  <!-- 表單操作按鈕 -->
+  <div class="form-actions">
+    <button class="btn btn-primary" (click)="onSubmit()">
+      📝 提交請假申請
+    </button>
+    <button class="btn btn-secondary" type="reset">
+      🔄 重置表單
+    </button>
+  </div>
+
+
+<router-outlet></router-outlet>
+
